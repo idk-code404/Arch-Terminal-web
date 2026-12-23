@@ -1,0 +1,13 @@
+{
+  "name": "arch-terminal-web",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Arch Linux terminal emulator for the browser (v2: hardened single-file build)",
+  "scripts": {
+    "test": "node --test tests/terminal-v2.test.js",
+    "check": "node --check tests/terminal-v2.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
