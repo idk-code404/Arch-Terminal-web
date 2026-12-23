@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Syntax-check v2 script
+        run: |
+          python3 -c "import re,pathlib; s=pathlib.Path('index-v2.html').read_text(); open('/tmp/v2.js','w').write(re.search(r'<script>(.*?)</script>', s, re.S).group(1))"
+          node --check /tmp/v2.js
+      - name: Run tests
+        run: npm test
